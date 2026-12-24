@@ -12,113 +12,83 @@
 <link rel="canonical" href="https://zylinh.github.io/VividWorld/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0a0a12">
+<meta name="theme-color" content="#0f0e0f">
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
-<link rel="preload" href="fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div id="straw" aria-hidden="true"></div>
-
 <header>
-  <div id="wall" aria-hidden="true"></div>
-  <div class="head">
-    <h1><span>VividWorld:</span> Towards Dynamic, Lifelike and Editable 3D Worlds with an Agentic Framework</h1>
-    <p class="authors"><span>Zhengyuan Lin<sup>1,*</sup></span> <i></i> <span>Xiaojie Xu<sup>1,*</sup></span> <i></i> <span>Zhen Li<sup>1</sup></span> <i></i> <span>Yufei Zheng<sup>2</sup></span> <i></i> <span>Runyi Li<sup>1</sup></span> <i></i> <span>Yonghao Yu<sup>1</sup></span> <i></i> <span>Zian Meng<sup>3</sup></span> <i></i> <span>Yuanyang Yin<sup>2</sup></span> <i></i> <span>Chuanhao Li<sup>4,†</sup></span> <i></i> <span>Kaipeng Zhang<sup>4,†</sup></span></p>
-    <p class="affil"><span><sup>1</sup>The University of Tokyo</span> <i></i> <span><sup>2</sup>University of Science and Technology of China</span> <i></i> <span><sup>3</sup>Shanghai Innovation Institute</span> <i></i> <span><sup>4</sup>Alaya Lab</span><br><sup>*</sup>Equal contribution <i></i> <sup>†</sup>Corresponding authors</p>
-    <p class="links"><a data-link="paper">Paper</a><a data-link="arxiv">arXiv</a><a data-link="code">Code</a><a class="hot" href="#cameras">See It in 4D</a></p>
-  </div>
+  <h1><span>VividWorld<em>:</em></span> Towards Dynamic, Lifelike and Editable 3D Worlds with an Agentic Framework</h1>
+  <p class="tagline">Explorable, dynamic and editable 3D worlds, built by agents from a single sentence.</p>
+  <p class="authors"><span>Zhengyuan Lin<sup>1,*</sup></span> <i></i> <span>Xiaojie Xu<sup>1,*</sup></span> <i></i> <span>Zhen Li<sup>1</sup></span> <i></i> <span>Yufei Zheng<sup>2</sup></span> <i></i> <span>Runyi Li<sup>1</sup></span> <i></i> <span>Yonghao Yu<sup>1</sup></span> <i></i> <span>Zian Meng<sup>3</sup></span> <i></i> <span>Yuanyang Yin<sup>2</sup></span> <i></i> <span>Chuanhao Li<sup>4,†</sup></span> <i></i> <span>Kaipeng Zhang<sup>4,†</sup></span></p>
+    <p class="affil"><span><sup>1</sup>The University of Tokyo</span> <i></i> <span><sup>2</sup>University of Science and Technology of China</span> <i></i> <span><sup>3</sup>Shanghai Innovation Institute</span> <i></i> <span><sup>4</sup>Alaya Lab</span><br><sup>*</sup>Equal contribution &emsp;<sup>†</sup>Corresponding authors</p>
+  <p class="links"><a data-link="paper">Paper</a><a data-link="arxiv">arXiv</a><a data-link="code">Code</a></p>
 </header>
 
-<dl class="stats">
-  <div><dd>1</dd><dt>Sentence as input<br>per world</dt></div>
-  <div><dd>60 s</dd><dt>Seamless loop<br>Leap of Faith</dt></div>
-  <div><dd>514 m</dd><dt>Verified route<br>Edinburgh</dt></div>
-  <div><dd>35</dd><dt>Solid actors and props<br>Leap of Faith</dt></div>
-</dl>
+<section id="hero"><div class="in">
+  <div class="ask"><div class="tabs" id="worlds" role="group" aria-label="World"></div><p id="prompt"></p></div>
+  <div class="cut" id="cut"></div>
+  <p class="cap">Same camera, from blockout to finished world. Drag to compare.</p>
+</div></section>
 
 <main>
-<section id="abstract">
-  <h2>Abstract</h2>
-  <div class="prose">
-    <p>Given a single sentence, we aim to build an explorable, dynamic 3D world. Video world models generate such worlds directly as frames and rely on memory to maintain long-term spatial and temporal consistency. An explicit 3D scene has this consistency by construction, because its geometry and motion are stored explicitly, and it stays editable for further development. With recent advances in large multimodal models, agents can now construct such scenes themselves by operating 3D tools such as Blender and inspecting their own renders. Because a visitor can stand anywhere at any moment, the world should look complete throughout the reachable space, and what moves in it should belong naturally to the place.</p>
-    <p>We present <b>VividWorld</b>, an agentic framework designed around this requirement. A planner agent first researches the subject and writes a shared specification of what the world contains, how it can be explored, what quality it should reach, and what moves in it. Guided by this specification, detail is allocated by visibility, and builder agents model and animate assets from fixed reference designs so that they fit together in space and time. Independent reviewer agents then assess views, walkthroughs, and motion clips sampled across the reachable space, while a supervisor agent oversees every step and returns findings for revision. Built this way, each world can be explored freely and remains open to editing and extension.</p>
-  </div>
-</section>
-
-<section id="method">
-  <h2>Method Overview</h2>
-  <figure class="slot" data-media="overview" data-name="Overview video" data-spec="60 to 90 s"></figure>
-  <figure class="paper"><img data-zoom src="media/figures/method-overview.webp" width="2079" height="1293" loading="lazy" alt="Method overview. A supervisor oversees four stages: the planner plans, parallel builders build, the planner integrates, and auditors and blind judges review. Findings return as revision briefs, and accepted versions enter a ledger after a replay check."></figure>
-  <div class="cards">
-    <article><h3>Planner</h3><p>Researches the subject and expands the sentence into a World Bible. It allocates detail by what a visitor can see, writes the briefs, and integrates the assets in shared space and time.</p></article>
-    <article><h3>Builders</h3><p>Work in parallel, each on its own assets. Every asset starts from one fixed design sheet and becomes modular Blender scripts for geometry, materials, rigs, and keyframes.</p></article>
-    <article><h3>Reviewers</h3><p>Auditors sample views, walkthroughs, and clips at places and moments withheld from the builders. Judges score them blind.</p></article>
-    <article><h3>Supervisor</h3><p>Repeats every check, returns each finding to the agent responsible, and records a version once a replay of its scripts matches the reviewed world.</p></article>
-  </div>
-  <h3 class="bar">From Design Sheet to Animated Character</h3>
-  <p class="sub">Layered references are edited from one frozen sheet, so a single design holds through modeling, rigging, and animation.</p>
-  <figure class="paper"><img data-zoom src="media/figures/layered-build.webp" width="2079" height="862" loading="lazy" alt="Building the courier in four steps: design sheet, layered references, part-wise 3D models, and the rigged character in the world"></figure>
-</section>
-
-<section id="results">
-  <h2>Demo Results</h2>
-
-  <h3 class="bar" id="cameras">One Leap, Four Cameras</h3>
-  <p class="sub">A four-second excerpt. Every camera shows the same instant, so you can drag through time and change where you stand.</p>
+<section id="cameras"><div class="in">
+  <h2>One Leap, Four Cameras</h2>
+  <p class="lead">Drag through time, then switch cameras.</p>
   <div class="panel">
     <div class="player">
       <div class="screen"><canvas id="main" width="960" height="540" role="img" aria-label="The leap from the chosen camera"></canvas><output id="status">Side</output></div>
       <div class="cams" id="cams" role="group" aria-label="Camera"></div>
     </div>
-    <div class="ctrl">
-      <button id="play" type="button">Play</button>
-      <input id="time" type="range" min="0" max="4.05" step="0.01" value="1.5" aria-label="Time in the excerpt, in seconds">
-      <output id="now" for="time">1.5 s</output>
-      <div class="pills" id="beats" role="group" aria-label="Moments"></div>
-    </div>
+    <div class="ctrl"><button id="play" type="button">Play</button><input id="time" type="range" min="0" max="4.05" step="0.01" value="1.5" aria-label="Time in the excerpt"><div class="tabs" id="beats" role="group" aria-label="Moments"></div></div>
     <video id="mosaic" muted playsinline loop aria-hidden="true" tabindex="-1"></video>
   </div>
   <figure class="slot" data-media="orbit" data-name="Time stops, the camera circles" data-spec="6 to 8 s"></figure>
+</div></section>
 
-  <h3 class="bar">Leap of Faith</h3>
-  <p class="sub"><b>Prompt</b> “a 4d segment about the leap of faith”</p>
-  <div class="grid three" id="leapGrid"></div>
+<section id="leap"><div class="in">
+  <h2>Leap of Faith</h2>
+  <p class="lead">“a 4d segment about the leap of faith”</p>
+  <div class="mosaic" id="leapGrid"></div>
   <p class="links left"><a data-link="leapViewer" data-quiet>Explore in the browser</a></p>
+</div></section>
 
-  <h3 class="bar">Edinburgh Old Town after the Rain</h3>
-  <p class="sub"><b>Prompt</b> “an explorable 4D reconstruction of Edinburgh Old Town after the rain, starting from Waverley Bridge, with historically authentic architecture and photorealistic atmosphere.”</p>
+<section id="edinburgh"><div class="in">
+  <h2>Edinburgh Old Town after the Rain</h2>
+  <p class="lead">From Waverley Bridge up to the High Street.</p>
   <figure class="slot" data-media="edinburghWalk" data-name="Edinburgh walkthrough" data-spec="10 to 15 s"></figure>
-  <div class="grid two" id="ediGrid"></div>
+  <div class="mosaic wide" id="ediGrid"></div>
   <p class="links left"><a data-link="edinburghViewer" data-quiet>Explore in the browser</a></p>
+</div></section>
 
-  <div data-needs="world3 world4">
-    <h3 class="bar">More Worlds</h3>
-    <div class="grid two"><figure class="slot" data-media="world3" data-name="Third world" data-spec="Still or 10 s clip"></figure><figure class="slot" data-media="world4" data-name="Fourth world" data-spec="Still or 10 s clip"></figure></div>
-  </div>
+<section id="more" data-needs="world3 world4"><div class="in">
+  <h2>More Worlds</h2>
+  <div class="pairup"><figure class="slot" data-media="world3" data-name="Third world" data-spec="Still or 10 s clip"></figure><figure class="slot" data-media="world4" data-name="Fourth world" data-spec="Still or 10 s clip"></figure></div>
+</div></section>
 
-  <h3 class="bar">One Scene, Two Renderers</h3>
-  <p class="sub">The same geometry, materials, and camera serve real-time review in EEVEE and path-traced stills in Cycles. Drag the handle to compare.</p>
-  <div class="cut" id="cut"></div>
-  <figure class="slot" data-media="edit" data-name="One edit, before and after" data-spec="10 s"></figure>
-</section>
-
-<section id="compare">
+<section id="compare"><div class="in">
   <h2>With and Without the Framework</h2>
-  <p class="lead">The same model works from the same prompt with the same tools, once as a single direct session and once inside VividWorld.</p>
+  <p class="lead">Edinburgh, from the same model and the same prompt.</p>
   <div class="views" id="views"></div>
-  <div class="wide"><table>
-    <thead><tr><th></th><th>Route</th><th>Motion</th></tr></thead>
-    <tbody>
-      <tr><th>Direct session</th><td>228 m guided path into lower Cockburn Street</td><td>A walking camera through a static scene</td></tr>
-      <tr class="ours"><th>VividWorld</th><td>514 m verified route, climbing 28 m to the High Street</td><td>Eight moving elements in a 16 s seamless loop</td></tr>
-    </tbody>
-  </table></div>
-  <p class="note">On the Leap of Faith prompt the two runs make different trades. The direct session built a denser harbor of 26.4 million polygons with cinematic stills and an 8 s dive. VividWorld built a 60 s loop with checked contacts and a lighter web export.</p>
-</section>
+  </div></section>
 
-<section id="bibtex">
+<section id="render"><div class="in">
+  <h2>One Scene, Two Renderers</h2>
+  <p class="lead">Same scene, same camera.</p>
+  <div class="cut" id="cut2"></div>
+  <figure class="slot" data-media="edit" data-name="One edit, before and after" data-spec="10 s"></figure>
+</div></section>
+
+<section id="method"><div class="in">
+  <h2>Method</h2>
+  <figure class="slot" data-media="overview" data-name="Overview video" data-spec="60 to 90 s"></figure>
+  <figure class="paper"><img data-zoom src="media/figures/method-overview.webp" width="2079" height="1293" loading="lazy" alt="Method overview. A supervisor oversees four stages: the planner plans, parallel builders build, the planner integrates, and auditors and blind judges review. Findings return as revision briefs, and accepted versions enter a ledger after a replay check."></figure>
+  <figure class="paper"><img data-zoom src="media/figures/layered-build.webp" width="2079" height="862" loading="lazy" alt="Building the courier in four steps: design sheet, layered references, part-wise 3D models, and the rigged character in the world"></figure>
+</div></section>
+
+<section id="bibtex"><div class="in">
   <h2>BibTeX</h2>
   <div class="code"><button id="copy" type="button">Copy</button><pre id="bib">@misc{lin2026vividworld,
   title   = {VividWorld: Towards Dynamic, Lifelike and Editable
@@ -130,7 +100,7 @@
   year    = {2026},
   url     = {https://zylinh.github.io/VividWorld/}
 }</pre></div>
-</section>
+</div></section>
 </main>
 
 <footer>

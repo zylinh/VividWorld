@@ -34,37 +34,29 @@ for (const s of $$('[data-needs]')) if (!SITE.showEmpty && !s.dataset.needs.spli
 const media = (f, alt) => f.endsWith('.mp4')
   ? `<video src="media/${f}" poster="media/${f.replace('.mp4', '.jpg')}" muted loop playsinline preload="none" data-auto aria-label="${alt}"></video>`
   : `<img data-zoom src="media/${f}.webp" alt="${alt}" loading="lazy">`;
-const tile = (f, tag, alt, cls = '') => `<figure class="tile ${cls}">${media(f, alt)}<figcaption class="tag">${tag}</figcaption></figure>`;
+const tile = (f, tag, alt, cls = '') => `<figure class="tile ${cls}">${media(f, alt)}<figcaption>${tag}</figcaption></figure>`;
 $('#leapGrid').innerHTML = [
-  ['leap/emerge', 'Emergence', 'The courier climbing out of the straw, stems caught on her hood'],
-  ['leap/eagle.mp4', 'Eagle', 'An eagle gliding over the towers and roofs'],
-  ['leap/climb.mp4', 'Climb', 'The courier climbing the outside ladder back to the top'],
+  ['leap/emerge', 'Out of the straw', 'The courier climbing out of the straw, stems caught on her hood', 'big'],
+  ['leap/eagle.mp4', 'Eagle over the towers', 'An eagle gliding over the towers and roofs'],
   ['leap/hills', 'Hill town', 'A bell tower above the town and terraced hills'],
+  ['leap/climb.mp4', 'Back up the ladder', 'The courier climbing the outside ladder back to the top'],
   ['leap/deck.mp4', 'Watch deck', 'Two keepers on the tower deck in low sun'],
-  ['leap/street', 'Street', 'A street with timber jetties leading to the straw rick'],
+  ['leap/street', 'Under the jetties', 'A street with timber jetties leading to the straw rick'],
+  ['leap/yard', 'Courtyard', 'The courier falling toward the straw rick, seen from the courtyard'],
+  ['leap/laundry.mp4', 'Laundry line', 'Washing moving in the wind between two houses'],
+  ['leap/tower', 'Grain tower', 'The tower ladder and chimney smoke over the roofs'],
 ].map(a => tile(...a)).join('');
 $('#ediGrid').innerHTML = [
-  ['edinburgh/bridge', 'Waverley Bridge', 'Waverley Bridge at dusk, a traveler photographing the Old Town'],
+  ['edinburgh/bridge', 'Waverley Bridge', 'Waverley Bridge at dusk, a traveler photographing the Old Town', 'big'],
   ['edinburgh/cockburn', 'Cockburn Street', 'Turrets at the mouth of Cockburn Street'],
   ['edinburgh/parapet', 'Bridge parapet', 'The bridge walk with the gardens and the station'],
   ['edinburgh/lookback', 'Looking back', 'A lantern in the close with the Scott Monument beyond'],
+  ['edinburgh/station', 'Station side', 'Lamplight on the wet bridge beside the station'],
+  ['edinburgh/vault', 'Vaulted passage', 'A lamplit stone passage off the close'],
+  ['edinburgh/junction', 'Junction', 'Wet road markings where the bridge meets Cockburn Street'],
 ].map(a => tile(...a)).join('');
-$('#views').innerHTML = [
-  ['Waverley Bridge', 'bridge', 'bridge', 'Both runs open on the bridge. VividWorld adds a traveler who stops to take a photograph.'],
-  ['Cockburn Street', 'street', 'cockburn', 'The direct session details the shopfronts along its path.'],
-  ['Looking back', 'lookback', 'lookback', 'Turning around shows open sky in one and the New Town skyline in the other.'],
-].map(([n, a, b, c]) => `<div><h4>${n}</h4>${tile('compare/edi-' + a, 'Direct session', n + ', direct session')}${tile('edinburgh/' + b, 'VividWorld (Ours)', n + ', VividWorld', 'ours')}<p>${c}</p></div>`).join('');
-
-/* Hero wall: the same files as below, so nothing extra is downloaded */
-const WALL = [
-  ['edinburgh/parapet', 'leap/dive', 'edinburgh/station', 'leap/tower', 'leap/hills', 'edinburgh/bridge', 'leap/street'],
-  ['leap/eagle.mp4', 'edinburgh/lookback', 'leap/yard', 'edinburgh/cockburn', 'leap/emerge', 'edinburgh/station', 'leap/hills'],
-  ['edinburgh/bridge', 'leap/street', 'leap/dive', 'edinburgh/parapet', 'leap/laundry.mp4', 'leap/tower', 'edinburgh/lookback'],
-  ['leap/climb.mp4', 'edinburgh/cockburn', 'leap/hills', 'edinburgh/lookback', 'leap/yard', 'leap/dive', 'edinburgh/station'],
-  ['leap/yard', 'edinburgh/station', 'leap/deck.mp4', 'leap/emerge', 'edinburgh/bridge', 'leap/street', 'edinburgh/parapet'],
-];
-$('#wall').innerHTML = WALL.map(c => `<div>${[...c, ...c.filter(f => !f.endsWith('.mp4'))].map(f => media(f, '').replace('data-zoom ', '').replace(' loading="lazy"', '')).join('')}</div>`).join('');
-if (!still) $('#straw').innerHTML = Array.from({ length: 16 }, (_, i) => `<i style="left:${(i * 61.8) % 100}%;height:${10 + i * 7 % 14}px;opacity:${.25 + i % 4 * .12};--x:${(i % 5 - 2) * 50}px;--r:${200 + i * 47 % 400}deg;animation-duration:${18 + i * 5 % 17}s;animation-delay:-${i * 3.1}s"></i>`).join('');
+$('#views').innerHTML = [['bridge', 'bridge', 'Waverley Bridge'], ['street', 'cockburn', 'Cockburn Street'], ['lookback', 'lookback', 'Looking back']]
+  .map(([a, b, n]) => `<div>${tile('compare/edi-' + a, 'Direct session', n + ', direct session')}${tile('edinburgh/' + b, 'VividWorld', n + ', VividWorld', 'ours')}</div>`).join('');
 const auto = new IntersectionObserver(es => es.forEach(({ target: v, isIntersecting: on }) => { if (on && !still) v.play().catch(() => {}); else v.pause(); }), { threshold: .15 });
 $$('[data-auto]').forEach(v => auto.observe(v));
 
@@ -80,7 +72,7 @@ function draw() {
   const q = (g, i) => g.drawImage(source, i % 2 * 960, (i >> 1) * 540, 960, 540, 0, 0, g.canvas.width, g.canvas.height);
   q(main, cam); thumbs.forEach(q);
 }
-function label() { slider.value = t; $('#now').textContent = t.toFixed(1) + ' s'; }
+function label() { slider.value = t;  }
 first.onload = () => { if (!ready) draw(); }; first.src = 'media/leap/moment.jpg';
 async function load() { // fetched whole, so that scrubbing is immediate
   let url = FILE;
@@ -116,37 +108,36 @@ near.observe($('.screen'));
 const seen = new IntersectionObserver(([e]) => { if (!e.isIntersecting) setPlay(false); else if (!still && !touched) setPlay(true); }, { threshold: .35 });
 seen.observe($('.screen'));
 
-/* Slanted comparison with one handle per seam */
-const LAYERS = [['EEVEE', 'edit/eevee'], ['Cycles', 'edit/cycles']]; // add rows for more strips
-const cut = $('#cut'), LEAN = 5;
-let seams = [];
-function slice() {
-  const e = [-LEAN, ...seams, 100 + LEAN];
-  $$('img', cut).forEach((im, i) => { const a = i ? e[i] : -20, b = i < seams.length ? e[i + 1] : 120; im.style.clipPath = `polygon(${a + LEAN}% 0,${b + LEAN}% 0,${b - LEAN}% 100%,${a - LEAN}% 100%)`; });
-  $$('line', cut).forEach((l, i) => { l.setAttribute('x1', seams[i] + LEAN); l.setAttribute('x2', seams[i] - LEAN); });
-  $$('.tag', cut).forEach((g, i) => { const a = i ? seams[i - 1] + LEAN : 0, b = i < seams.length ? seams[i] + LEAN : 100; g.style.left = (a + b) / 2 + '%'; g.style.opacity = b - a < 9 ? 0 : 1; });
-  $$('button', cut).forEach((h, i) => { h.style.left = seams[i] + '%'; h.setAttribute('aria-valuenow', Math.round(seams[i])); });
+/* Slanted comparison: one handle, drag anywhere */
+const LEAN = 4;
+function wipe(cut, layers, from) {
+  let x = 50, held = false, raf = 0;
+  cut.innerHTML = layers.map(([n, f]) => `<img src="${f}" alt="${n}">`).join('') + '<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line y1="0" y2="100"/></svg>'
+    + layers.map(([n]) => `<span class="tag">${n}</span>`).join('') + `<button type="button" role="slider" aria-valuemin="0" aria-valuemax="100" aria-label="${layers[0][0]} to ${layers[1][0]}">↔</button>`;
+  const [, over] = $$('img', cut), line = $('line', cut), h = $('button', cut), [l, r] = $$('.tag', cut);
+  const set = p => { x = Math.max(0, Math.min(100, p)); over.style.clipPath = `polygon(${x + LEAN}% 0,120% 0,120% 100%,${x - LEAN}% 100%)`; line.setAttribute('x1', x + LEAN); line.setAttribute('x2', x - LEAN); h.style.left = x + '%'; h.setAttribute('aria-valuenow', Math.round(x)); l.style.opacity = x < 16 ? 0 : 1; r.style.opacity = x > 84 ? 0 : 1; };
+  const at = e => { const b = cut.getBoundingClientRect(); return (e.clientX - b.left) / b.width * 100; };
+  cut.onpointerdown = e => { if (e.pointerType !== 'mouse' && !e.target.closest('button')) return; cancelAnimationFrame(raf); held = true; cut.setPointerCapture(e.pointerId); set(at(e)); };
+  cut.onpointermove = e => { if (held) set(at(e)); };
+  cut.onpointerup = cut.onpointercancel = () => { held = false; };
+  h.onkeydown = e => { const d = { ArrowLeft: -3, ArrowRight: 3 }[e.key]; if (d) { e.preventDefault(); cancelAnimationFrame(raf); set(x + d); } };
+  if (still || from == null) return set(50);
+  set(from); const t0 = performance.now() + 700; // the blockout first, then the world sweeps in
+  const step = n => { const k = Math.max(0, Math.min(1, (n - t0) / 1900)); set(from + (42 - from) * (1 - (1 - k) ** 3)); if (k < 1) raf = requestAnimationFrame(step); };
+  raf = requestAnimationFrame(step);
 }
-function show(s) {
-  const n = s.length; seams = s.slice(1).map((_, i) => 100 * (i + 1) / n);
-  cut.innerHTML = s.map(([name, f]) => `<img src="media/${f}.webp" alt="${name}">`).join('')
-    + `<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${seams.map(() => '<line y1="0" y2="100"/>').join('')}</svg>`
-    + s.map(([name]) => `<span class="tag">${name}</span>`).join('')
-    + seams.map((_, i) => `<button type="button" role="slider" aria-valuemin="0" aria-valuemax="100" aria-label="Seam between ${s[i][0]} and ${s[i + 1][0]}" data-i="${i}">↔</button>`).join('');
-  slice();
+const WORLDS = [
+  ['Leap of Faith', 'a 4d segment about the leap of faith', 'media/block/leap.webp', 'media/leap/dive.webp'],
+  ['Edinburgh', 'an explorable 4D reconstruction of Edinburgh Old Town after the rain, starting from Waverley Bridge, with historically authentic architecture and photorealistic atmosphere.', 'media/block/edinburgh.webp', 'media/edinburgh/bridge.webp'],
+];
+$('#worlds').innerHTML = WORLDS.map(([n], i) => `<button type="button" data-i="${i}">${n}</button>`).join('');
+function world(i) {
+  const [, p, a, b] = WORLDS[i]; $('#prompt').textContent = `“${p}”`; wipe($('#cut'), [['Blockout', a], ['Finished world', b]], 100);
+  $$('#worlds button').forEach((x, k) => x.setAttribute('aria-pressed', k === i));
 }
-const push = (i, x) => { seams[i] = Math.max(i ? seams[i - 1] + 4 : 2, Math.min(i < seams.length - 1 ? seams[i + 1] - 4 : 98, x)); slice(); };
-let held = -1;
-const at = e => { const r = cut.getBoundingClientRect(); return (e.clientX - r.left) / r.width * 100; };
-cut.addEventListener('pointerdown', e => {
-  const b = e.target.closest('button'); if (!b && e.pointerType !== 'mouse') return;
-  const x = at(e); held = b ? +b.dataset.i : seams.reduce((m, s, i) => Math.abs(s - x) < Math.abs(seams[m] - x) ? i : m, 0);
-  cut.setPointerCapture(e.pointerId); if (!b) push(held, x);
-});
-cut.addEventListener('pointermove', e => { if (held >= 0) push(held, at(e)); });
-for (const n of ['pointerup', 'pointercancel']) cut.addEventListener(n, () => { held = -1; });
-cut.addEventListener('keydown', e => { const d = { ArrowLeft: -2, ArrowRight: 2 }[e.key], b = e.target.closest('button'); if (d && b) { e.preventDefault(); push(+b.dataset.i, seams[+b.dataset.i] + d); } });
-show(LAYERS);
+$('#worlds').addEventListener('click', e => { const b = e.target.closest('button'); if (b) world(+b.dataset.i); });
+world(0);
+wipe($('#cut2'), [['EEVEE', 'media/edit/eevee.webp'], ['Cycles', 'media/edit/cycles.webp']]);
 
 /* Enlarged pictures, citation */
 const box = $('#zoom');
