@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>VividWorld: Towards Dynamic, Lifelike and Editable 3D Worlds with an Agentic Framework</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="VividWorld: Towards Dynamic, Lifelike and Editable 3D Worlds with an Agentic Framework">
+<meta property="og:title" content="VividWorld">
+<meta property="og:description" content="Towards Dynamic, Lifelike and Editable 3D Worlds with an Agentic Framework">
+<meta property="og:image" content="https://zylinh.github.io/VividWorld/thumb.jpg">
+<meta property="og:url" content="https://zylinh.github.io/VividWorld/">
+<link rel="canonical" href="https://zylinh.github.io/VividWorld/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preload" href="fonts/young-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="hero">
+    <img src="media/leap/dive.webp" width="1920" height="1080" alt="A hooded courier in a red tunic dives over the terracotta roofs of a hill town while an eagle circles above" fetchpriority="high">
+    <nav aria-label="Sections">
+      <a href="#leap">Leap of Faith</a><a href="#edinburgh">Edinburgh</a><a href="#method">Method</a><a href="#compare">With and without</a><a href="#edit">Editing</a><a href="#cite">Cite</a>
+    </nav>
+    <p class="said"><q>a 4d segment about the leap of faith</q><span>The full prompt behind this scene</span></p>
+  </div>
+  <div class="band field title">
+    <div class="split">
+      <h1>VividWorld <span>Towards Dynamic, Lifelike and Editable 3D Worlds with an Agentic Framework</span></h1>
+      <p class="authors">
+        <b>Zhengyuan Lin</b><sup>1,*</sup>, <b>Xiaojie Xu</b><sup>1,*</sup>, <b>Zhen Li</b><sup>1</sup>, <b>Yufei Zheng</b><sup>2</sup>, <b>Runyi Li</b><sup>1</sup>, <b>Yonghao Yu</b><sup>1</sup>, <b>Zian Meng</b><sup>3</sup>, <b>Yuanyang Yin</b><sup>2</sup>, <b>Chuanhao Li</b><sup>4,†</sup>, <b>Kaipeng Zhang</b><sup>4,†</sup>
+        <small><sup>1</sup>The University of Tokyo, <sup>2</sup>University of Science and Technology of China, <sup>3</sup>Shanghai Innovation Institute, <sup>4</sup>Alaya Lab<br><sup>*</sup>Equal contribution, <sup>†</sup>Corresponding authors</small>
+      </p>
+    </div>
+    <div class="links">
+      <a data-link="paper">Paper</a><a data-link="arxiv">arXiv</a><a data-link="code">Code</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="band" id="abstract">
+  <h2>Abstract</h2>
+  <div class="split">
+      <p>Given a single sentence, we aim to build an explorable, dynamic 3D world. Video world models generate such worlds directly as frames and rely on memory to maintain long-term spatial and temporal consistency. An explicit 3D scene has this consistency by construction, because its geometry and motion are stored explicitly, and it stays editable for further development. With recent advances in large multimodal models, agents can now construct such scenes themselves by operating 3D tools such as Blender and inspecting their own renders. Because a visitor can stand anywhere at any moment, the world should look complete throughout the reachable space, and what moves in it should belong naturally to the place.</p>
+      <p>We present VividWorld, an agentic framework designed around this requirement. A planner agent first researches the subject and writes a shared specification of what the world contains, how it can be explored, what quality it should reach, and what moves in it. Guided by this specification, detail is allocated by visibility, and builder agents model and animate assets from fixed reference designs so that they fit together in space and time. Independent reviewer agents then assess views, walkthroughs, and motion clips sampled across the reachable space, while a supervisor agent oversees every step and returns findings for revision. Built this way, each world can be explored freely and remains open to editing and extension.</p>
+  </div>
+  <figure class="slot" data-media="overview" data-name="Overview film" data-spec="60 to 90 s, 1920 × 1080, MP4"></figure>
+</section>
+
+<section class="band field" id="leap">
+  <div class="split">
+    <div class="stackp">
+      <h2>Leap of Faith</h2>
+      <p class="quote">“a 4d segment about the leap of faith”</p>
+      <div class="links"><a data-link="leapViewer">Explore in the browser</a></div>
+    </div>
+    <p>The prompt names an archetype rather than a place. The planner designed an original hill town in fourteenth-century Tuscany, where a courier dives from a grain tower into a straw rick, climbs out, and goes back up an outside ladder. The climb returns her to her starting stance, so the 60 s loop closes in the action itself.</p>
+  </div>
+
+  <div id="moment">
+    <h3>One leap, four places to stand</h3>
+    <p style="margin:8px 0 18px">Four seconds cut from the loop. Drag through time, then change where you watch from.</p>
+    <div class="player">
+      <div class="screen"><canvas id="main" width="960" height="540" role="img" aria-label="The leap from the chosen camera"></canvas><output id="status">Side</output></div>
+      <div class="cams" id="cams" role="group" aria-label="Camera"></div>
+    </div>
+    <div class="clock">
+      <button id="play" type="button">Play</button>
+      <input id="time" type="range" min="0" max="4.05" step="0.01" value="1.5" aria-label="Time in the excerpt, in seconds">
+      <output id="now" for="time">1.5 s</output>
+    </div>
+    <div class="beats" id="beats" role="group" aria-label="Moments"></div>
+    <video id="mosaic" muted playsinline loop aria-hidden="true" tabindex="-1"></video>
+  </div>
+
+  <div class="shots" id="leapShots"></div>
+  <figure class="slot" data-media="orbit" data-name="Time stops, the camera circles" data-spec="Courier frozen mid-air, one orbit, 6 to 8 s, 1920 × 1080, MP4"></figure>
+</section>
+
+<section class="band" id="edinburgh">
+  <div class="split">
+    <div class="stackp">
+      <h2>Edinburgh Old Town after the rain</h2>
+      <p class="quote">“an explorable 4D reconstruction of Edinburgh Old Town after the rain, starting from Waverley Bridge, with historically authentic architecture and photorealistic atmosphere.”</p>
+      <div class="links"><a data-link="edinburghViewer">Explore in the browser</a></div>
+    </div>
+    <div class="stackp">
+      <p>The planner laid out the route from surveyed ground levels and mapped footprints, and tied facades to building records and dated photographs. It weighed three interpretations and chose a quiet climb from Waverley Bridge up Advocate’s Close to the High Street.</p>
+      <dl class="facts">
+        <div><dt>verified route</dt><dd>514 m</dd></div>
+        <div><dt>climb</dt><dd>28 m</dd></div>
+        <div><dt>seamless loop</dt><dd>16 s</dd></div>
+        <div><dt>moving elements</dt><dd>8</dd></div>
+      </dl>
+    </div>
+  </div>
+  <figure class="bleed"><img src="media/edinburgh/bridge.webp" width="1600" height="900" alt="Waverley Bridge at dusk, wet road reflecting the lamps, a traveler photographing the Old Town" loading="lazy"></figure>
+  <div class="shots four" id="ediShots"></div>
+  <figure class="slot" data-media="edinburghWalk" data-name="Edinburgh walkthrough" data-spec="A short stretch of the route in one take, 10 to 15 s, 1920 × 1080, MP4"></figure>
+</section>
+
+<section class="band field" id="more" data-needs="world3 world4">
+  <h2>More worlds</h2>
+  <div class="edits">
+    <figure class="slot" data-media="world3" data-name="Third world" data-spec="One still or a 10 s clip, plus its prompt"><figcaption>Prompt and one line about the place</figcaption></figure>
+    <figure class="slot" data-media="world4" data-name="Fourth world" data-spec="One still or a 10 s clip, plus its prompt"><figcaption>Prompt and one line about the place</figcaption></figure>
+  </div>
+</section>
+
+<section class="band" id="method">
+  <div class="split">
+    <h2>How a sentence becomes a world</h2>
+    <p>The planner first turns the sentence into a World Bible. It states the quality to reach, where a visitor can go, what moves, and how moving things meet. The supervisor reviews and freezes it, and every later step works against it.</p>
+  </div>
+  <ol class="steps" id="steps">
+    <li><div class="pic"><img src="media/method/lf-block.webp" alt="Coarse blockout of the hill town" loading="lazy"></div><h3>Plan</h3><p>The planner tests sight lines across the space a visitor can reach and gives more detail to what is seen most. A coarse blockout is checked for gaps first.</p></li>
+    <li><div class="pic"><img class="fit" src="media/method/lf-sheet.webp" alt="Design sheet of the courier" loading="lazy"><img class="fit" src="media/method/lf-asset.webp" alt="3D model of the courier" loading="lazy"></div><h3>Build</h3><p>Builder agents work in parallel. Each asset starts from one frozen design sheet and becomes modular Blender scripts.</p></li>
+    <li><div class="pic"><img src="media/leap/dive.webp" alt="The courier diving over the finished town" loading="lazy"></div><h3>Integrate</h3><p>The planner assembles the assets on shared coordinates and time windows, so that parts built separately meet at the same place and moment.</p></li>
+    <li><div class="pic"><img src="media/leap/street.webp" alt="A sampled street view" loading="lazy"><img src="media/leap/climb.webp" alt="A frame from a motion clip" loading="lazy"></div><h3>Review</h3><p>Auditors sample views, walkthroughs, and clips from a fresh seed. Judges score them blind, without builder names or view labels.</p></li>
+  </ol>
+  <div class="loop"><h3>Supervisor</h3><p>Repeats every check, sends each finding back to the agent and the step responsible, and records a version only after a replay of its scripts reproduces the reviewed world.</p></div>
+  <div>
+    <h3>What revision changed in Leap of Faith</h3>
+    <dl class="facts" style="margin-top:16px">
+      <div><dt>forbidden contacts between actors</dt><dd>77 → 0</dd></div>
+      <div><dt>coplanar faces competing for depth</dt><dd>48,468 → 0</dd></div>
+      <div><dt>flicker in the web viewer</dt><dd>0.064 → 0.016</dd></div>
+    </dl>
+  </div>
+
+  <div>
+    <h3 style="margin-bottom:8px">One design, held from sheet to scene</h3>
+    <p style="margin-bottom:20px">Every reference for the courier is edited from the same frozen sheet. Peeling back her garments shows the builder the body and clothing that would otherwise stay hidden while modeling.</p>
+    <div class="peel">
+      <figure><img src="media/method/body.webp" alt="Body reference" loading="lazy"><figcaption>Body</figcaption></figure>
+      <figure><img src="media/method/inner.webp" alt="Inner garments reference" loading="lazy"><figcaption>Inner garments</figcaption></figure>
+      <figure><img src="media/method/outer.webp" alt="Outer garments reference" loading="lazy"><figcaption>Outer garments</figcaption></figure>
+      <figure><img class="model" src="media/method/model.webp" alt="Assembled 3D courier" loading="lazy"><figcaption>Assembled 3D model</figcaption></figure>
+      <figure><img src="media/leap/climb.webp" alt="The courier climbing the tower ladder" loading="lazy"><figcaption>Rigged and animated in the world</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band field" id="compare">
+  <div class="split">
+    <h2>The same agent, with and without the framework</h2>
+    <p>We gave the same prompt to the same model with the same tools. In one run it worked as a single session, and in the other it worked inside VividWorld. The direct session builds a coherent, richly textured street along its own guided path. Inside VividWorld, the look-back view and the full climb are part of what is planned and reviewed.</p>
+  </div>
+  <div class="pairs" id="ediPairs"></div>
+  <table class="stack"><thead><tr><th></th><th>Direct session</th><th>VividWorld</th></tr></thead><tbody>
+    <tr><th>Route</th><td data-l="Direct session">228 m guided path into lower Cockburn Street</td><td data-l="VividWorld">514 m verified route to the High Street</td></tr>
+    <tr><th>Motion</th><td data-l="Direct session">A walking camera through a static scene</td><td data-l="VividWorld">Eight moving elements in a 16 s loop</td></tr>
+  </tbody></table>
+  <p>On the Leap of Faith prompt the two runs make different trades. The direct session built a denser harbor of 26.4 million polygons with cinematic stills and an 8 s dive. VividWorld built a 60 s loop with checked contacts and a lighter web export.</p>
+</section>
+
+<section class="band" id="edit">
+  <div class="split">
+    <h2>Worlds kept as scripts stay open to change</h2>
+    <p>An edit names only the objects or settings in scope and leaves everything else fixed. It enters the ledger as a child of the version it came from.</p>
+  </div>
+  <div class="edits">
+    <figure><div class="wipe"><img src="media/edit/eevee.webp" alt="Cockburn Street rendered in EEVEE" loading="lazy"><img src="media/edit/cycles.webp" alt="The same view rendered in Cycles" loading="lazy"><span>EEVEE</span><span>Cycles</span><input id="wipe" type="range" min="0" max="100" value="50" aria-label="Compare EEVEE and Cycles renders"></div>
+      <figcaption><b>Change the renderer</b>The same geometry, materials, and camera serve real-time review and path-traced stills. Drag across to compare.</figcaption></figure>
+    <figure><div class="thirds"><img src="media/edit/rgb.webp" alt="Walkthrough frame in color" loading="lazy"><img src="media/edit/depth.webp" alt="Depth of the same frame" loading="lazy"><img src="media/edit/ids.webp" alt="Object identifiers of the same frame" loading="lazy"><span>Color</span><span>Depth</span><span>Object IDs</span></div>
+      <figcaption><b>Render annotations</b>Each walkthrough frame carries its camera pose and time, so depth and object identifiers come straight from the scene.</figcaption></figure>
+    <figure class="slot" data-media="edit" data-name="One edit, before and after" data-spec="A new object, event or zone, 10 s, MP4"><figcaption><b>Edit or extend</b>Open edges are recorded with their ground levels, alignments, and materials so that new zones can join there.</figcaption></figure>
+  </div>
+</section>
+
+<section class="band field" id="cite">
+  <div class="split">
+    <div class="stackp">
+      <h2>Limitations</h2>
+      <p>Two worlds serve as case studies rather than a benchmark. Blind scores for sampled views and for motion remain below the targets set before the runs. Characters are among the weakest parts, with simplified hands and hair and stiff clothing, and actors follow authored loops without responding to the visitor.</p>
+    </div>
+    <div>
+      <h2 style="margin-bottom:20px">Citation</h2>
+      <pre id="bib">@misc{lin2026vividworld,
+  title   = {VividWorld: Towards Dynamic, Lifelike and Editable
+             3D Worlds with an Agentic Framework},
+  author  = {Lin, Zhengyuan and Xu, Xiaojie and Li, Zhen and
+             Zheng, Yufei and Li, Runyi and Yu, Yonghao and
+             Meng, Zian and Yin, Yuanyang and Li, Chuanhao and
+             Zhang, Kaipeng},
+  year    = {2026},
+  url     = {https://zylinh.github.io/VividWorld/}
+}</pre>
+      <button class="copy" id="copy" type="button">Copy BibTeX</button>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>The Edinburgh reconstruction uses street footprints and elevation data from <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors, ODbL 1.0</a> and Scottish LiDAR Phase 5 (<a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">OGL v3.0</a>).</p>
+</footer>
+
+<dialog id="zoom" aria-label="Enlarged picture"><img alt=""></dialog>
+<script src="site.js"></script>
+</body>
+</html>
