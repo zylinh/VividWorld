@@ -132,7 +132,7 @@ const WORLDS = [
 ];
 $('#worlds').innerHTML = WORLDS.map(([n], i) => `<button type="button" data-i="${i}">${n}</button>`).join('');
 function world(i) {
-  const [, p, a, b] = WORLDS[i]; $('#prompt').textContent = `“${p}”`; wipe($('#cut'), [['Blockout', a], ['Finished world', b]], 100);
+  const [, p, a, b] = WORLDS[i]; $('#prompt').textContent = `“${p}”`; $('#prompt').className = p.length > 80 ? 'long' : ''; wipe($('#cut'), [['Blockout', a], ['Finished world', b]], 100);
   $$('#worlds button').forEach((x, k) => x.setAttribute('aria-pressed', k === i));
 }
 $('#worlds').addEventListener('click', e => { const b = e.target.closest('button'); if (b) world(+b.dataset.i); });
