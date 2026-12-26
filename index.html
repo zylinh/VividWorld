@@ -2,97 +2,107 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>VividWorld: Towards Dynamic, Lifelike and Editable 3D Worlds with an Agentic Framework</title>
+<title>VividWorld: An Agentic Framework for Dynamic, Living, and Editable 3D Worlds</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Project page of VividWorld, an agentic framework that builds explorable, dynamic and editable 3D worlds from a single sentence.">
-<meta property="og:title" content="VividWorld">
-<meta property="og:description" content="Towards Dynamic, Lifelike and Editable 3D Worlds with an Agentic Framework">
+<meta name="description" content="Project page of VividWorld: An Agentic Framework for Dynamic, Living, and Editable 3D Worlds.">
+<meta property="og:title" content="VividWorld: An Agentic Framework for Dynamic, Living, and Editable 3D Worlds">
+<meta property="og:description" content="Project page">
 <meta property="og:image" content="https://zylinh.github.io/VividWorld/thumb.jpg">
 <meta property="og:url" content="https://zylinh.github.io/VividWorld/">
 <link rel="canonical" href="https://zylinh.github.io/VividWorld/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0f0e0f">
-<link rel="icon" href="icon.png">
-<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" type="image/png" href="icon.png?v=2">
+<link rel="apple-touch-icon" href="icon-touch.png">
 <link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header>
-  <h1><span>VividWorld<em>:</em></span> Towards Dynamic, Lifelike and Editable 3D Worlds with an Agentic Framework</h1>
-  <p class="tagline">Explorable, dynamic and editable 3D worlds, built by agents from a single sentence.</p>
-  <p class="authors"><span>Zhengyuan Lin<sup>1,*</sup></span> <i></i> <span>Xiaojie Xu<sup>1,*</sup></span> <i></i> <span>Zhen Li<sup>1</sup></span> <i></i> <span>Yufei Zheng<sup>2</sup></span> <i></i> <span>Runyi Li<sup>1</sup></span> <i></i> <span>Yonghao Yu<sup>1</sup></span> <i></i> <span>Zian Meng<sup>3</sup></span> <i></i> <span>Yuanyang Yin<sup>2</sup></span> <i></i> <span>Chuanhao Li<sup>4,†</sup></span> <i></i> <span>Kaipeng Zhang<sup>4,†</sup></span></p>
-    <p class="affil"><span><sup>1</sup>The University of Tokyo</span> <i></i> <span><sup>2</sup>University of Science and Technology of China</span> <i></i> <span><sup>3</sup>Shanghai Innovation Institute</span> <i></i> <span><sup>4</sup>Alaya Lab</span><br><sup>*</sup>Equal contribution &emsp;<sup>†</sup>Corresponding authors</p>
-  <p class="links"><a data-link="paper">Paper</a><a data-link="arxiv">arXiv</a><a data-link="code">Code</a></p>
+  <h1><span>VividWorld:</span> An Agentic Framework for Dynamic, Living, and Editable 3D Worlds</h1>
+  <p class="authors"><span>Zhengyuan Lin<sup>1,2,*</sup></span> <i></i> <span>Xiaojie Xu<sup>1,2,*</sup></span> <i></i> <span>Zhen Li<sup>1</sup></span> <i></i> <span>Yufei Zheng<sup>3</sup></span> <i></i> <span>Runyi Li<sup>1</sup></span> <i></i> <span>Yonghao Yu<sup>1,2</sup></span> <i></i> <span>Zian Meng<sup>3</sup></span> <i></i> <span>Yuanyang Yin<sup>3</sup></span> <i></i> <span>Chuanhao Li<sup>2,†,‡</sup></span> <i></i> <span>Kaipeng Zhang<sup>2,3,†</sup></span></p>
+  <p class="affil"><span><sup>1</sup>The University of Tokyo</span> <i></i> <span><sup>2</sup>Alaya Lab</span> <i></i> <span><sup>3</sup>Shanghai Innovation Institute</span><br><sup>*</sup>Equal contribution &emsp;<sup>†</sup>Corresponding authors &emsp;<sup>‡</sup>Project lead</p>
+  <p class="links"><a data-link="paper">Paper</a><a data-link="arxiv">arXiv</a><a href="#explore">Interactive 3D</a><a href="#bibtex">BibTeX</a></p>
 </header>
 
-<section id="hero"><div class="in">
-  <div class="ask"><div class="tabs" id="worlds" role="group" aria-label="World"></div><p id="prompt"></p></div>
-  <div class="cut" id="cut"></div>
-  <p class="cap">Same camera, from blockout to finished world. Drag to compare.</p>
-</div></section>
-
 <main>
-<section id="cameras"><div class="in">
-  <h2>One Leap, Four Cameras</h2>
-  <p class="lead">Drag through time, then switch cameras.</p>
-  <div class="panel">
-    <div class="player">
-      <div class="screen"><canvas id="main" width="960" height="540" role="img" aria-label="The leap from the chosen camera"></canvas><output id="status">Side</output></div>
-      <div class="cams" id="cams" role="group" aria-label="Camera"></div>
-    </div>
-    <div class="ctrl"><button id="play" type="button">Play</button><input id="time" type="range" min="0" max="4.05" step="0.01" value="1.5" aria-label="Time in the excerpt"><div class="tabs" id="beats" role="group" aria-label="Moments"></div></div>
-    <video id="mosaic" muted playsinline loop aria-hidden="true" tabindex="-1"></video>
+<section id="film"><div class="in">
+  <figure class="reel">
+  <div class="player" id="player">
+  <video poster="media/film/poster.webp" width="1920" height="804" muted loop playsinline preload="none" aria-label="Film of the Edinburgh and Leap of Faith worlds"><source src="media/film/film_small.mp4" type="video/mp4" media="(max-width:700px)"><source src="media/film/film.mp4" type="video/mp4"></video>
   </div>
-  <figure class="slot" data-media="orbit" data-name="Time stops, the camera circles" data-spec="6 to 8 s"></figure>
-</div></section>
-
-<section id="leap"><div class="in">
-  <h2>Leap of Faith</h2>
-  <p class="lead">“a 4d segment about the leap of faith”</p>
-  <div class="mosaic" id="leapGrid"></div>
-  <p class="links left"><a data-link="leapViewer" data-quiet>Explore in the browser</a></p>
+  <figcaption>Overview of worlds built by VividWorld, each from a short prompt</figcaption>
+  </figure>
 </div></section>
 
 <section id="edinburgh"><div class="in">
-  <h2>Edinburgh Old Town after the Rain</h2>
-  <p class="lead">From Waverley Bridge up to the High Street.</p>
+  <h2>Generated Worlds</h2>
+  <h3>Edinburgh</h3>
+  <p class="prompt">Prompt: “An explorable 4D reconstruction of Edinburgh Old Town”</p>
   <figure class="slot" data-media="edinburghWalk" data-name="Edinburgh walkthrough" data-spec="10 to 15 s"></figure>
-  <div class="mosaic wide" id="ediGrid"></div>
-  <p class="links left"><a data-link="edinburghViewer" data-quiet>Explore in the browser</a></p>
+  <div class="grid3" id="ediGrid"></div>
 </div></section>
 
-<section id="more" data-needs="world3 world4"><div class="in">
-  <h2>More Worlds</h2>
-  <div class="pairup"><figure class="slot" data-media="world3" data-name="Third world" data-spec="Still or 10 s clip"></figure><figure class="slot" data-media="world4" data-name="Fourth world" data-spec="Still or 10 s clip"></figure></div>
-</div></section>
-
-<section id="compare"><div class="in">
-  <h2>With and Without the Framework</h2>
-  <p class="lead">Edinburgh, from the same model and the same prompt.</p>
-  <div class="views" id="views"></div>
-  </div></section>
-
-<section id="render"><div class="in">
-  <h2>One Scene, Two Renderers</h2>
-  <p class="lead">Same scene, same camera.</p>
-  <div class="cut" id="cut2"></div>
-  <figure class="slot" data-media="edit" data-name="One edit, before and after" data-spec="10 s"></figure>
+<section id="leap"><div class="in">
+  <h3>Leap of Faith</h3>
+  <p class="prompt">Prompt: “A 4d segment about the leap of faith”</p>
+  <div class="grid3" id="leapGrid"></div>
 </div></section>
 
 <section id="method"><div class="in">
   <h2>Method</h2>
-  <figure class="slot" data-media="overview" data-name="Overview video" data-spec="60 to 90 s"></figure>
-  <figure class="paper"><img data-zoom src="media/figures/method-overview.webp" width="2079" height="1293" loading="lazy" alt="Method overview. A supervisor oversees four stages: the planner plans, parallel builders build, the planner integrates, and auditors and blind judges review. Findings return as revision briefs, and accepted versions enter a ledger after a replay check."></figure>
-  <figure class="paper"><img data-zoom src="media/figures/layered-build.webp" width="2079" height="862" loading="lazy" alt="Building the courier in four steps: design sheet, layered references, part-wise 3D models, and the rigged character in the world"></figure>
+  <div class="split">
+    <figure class="paper"><img data-zoom src="media/figures/method-overview.webp" loading="lazy" alt="The agentic framework of VividWorld. Planner, builder, and reviewer agents coordinate through a shared World Bible, while the supervisor oversees each stage and directs revisions."></figure>
+    <ul class="points">
+      <li><b>Supervisor</b> oversees every step and returns findings for revision.</li>
+      <li><b>Planner</b> researches the subject and writes the World Bible, a shared plan of places, views, and motion.</li>
+      <li><b>Builders</b> model and animate the assets in parallel, from fixed reference designs.</li>
+      <li><b>Reviewers</b> assess views, walkthroughs, and motion clips sampled across the world.</li>
+    </ul>
+  </div>
+
+  <h3>From Blockout to Finished World</h3>
+  <p class="text">Builders replace a coarse blockout part by part.</p>
+  <div class="tabs" id="worlds" role="group" aria-label="World"></div>
+  <div class="cut" id="cut"></div>
+  <h3>Iterative Revision</h3>
+  <p class="text">After each review, the supervisor agent tells the builders what to change.</p>
+  <div class="aside">
+    <div class="cut" id="cut2"></div>
+    <div class="asks" id="requests" role="group" aria-label="Request"></div>
+  </div>
+</div></section>
+
+<section id="explore"><div class="in">
+  <h2>Interactive Exploration</h2>
+  <h3>Explore a World</h3>
+  <p class="text">A small part of each world. See it from above, walk through it, or fly.</p>
+  <div class="viewer"><div class="live" id="stage"></div><div class="shelf" id="scenes" role="group" aria-label="Place"></div></div>
+  <p class="hint">Drag to look. W A S D or the arrow keys move you in Walk and Fly, E and Q take you up and down.</p>
+  <p class="hint fine">Real-time web preview, without the full lighting and effects of the final renders.</p>
+
+  <div class="duo">
+    <div>
+      <h4>3D Assets</h4>
+      <p class="text">Single objects, each editable on its own.</p>
+      <div class="live" id="stage2"></div>
+      <div class="pills" id="objects" role="group" aria-label="3D Assets"></div>
+    </div>
+    <div>
+      <h4>4D Motion</h4>
+      <p class="text">Play or stop the motion. Free view lets you move the camera yourself.</p>
+      <div class="live" id="stage3"></div>
+      <div class="pills" id="moving" role="group" aria-label="4D Motion"></div>
+    </div>
+  </div>
 </div></section>
 
 <section id="bibtex"><div class="in">
   <h2>BibTeX</h2>
   <div class="code"><button id="copy" type="button">Copy</button><pre id="bib">@misc{lin2026vividworld,
-  title   = {VividWorld: Towards Dynamic, Lifelike and Editable
-             3D Worlds with an Agentic Framework},
+  title   = {VividWorld: An Agentic Framework for Dynamic, Living,
+             and Editable 3D Worlds},
   author  = {Lin, Zhengyuan and Xu, Xiaojie and Li, Zhen and
              Zheng, Yufei and Li, Runyi and Yu, Yonghao and
              Meng, Zian and Yin, Yuanyang and Li, Chuanhao and
@@ -104,7 +114,7 @@
 </main>
 
 <footer>
-  <p>The Edinburgh reconstruction uses street footprints and elevation data from <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors, ODbL 1.0</a> and Scottish LiDAR Phase 5 (<a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">OGL v3.0</a>).</p>
+  <p><span>Rendered in Blender Cycles with DLSS 5</span> <span><a href="credits.html">Credits</a></span></p>
 </footer>
 
 <dialog id="zoom" aria-label="Enlarged picture"><img alt=""></dialog>

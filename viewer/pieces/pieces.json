@@ -1,0 +1,337 @@
+[
+  {
+    "id": "corner",
+    "kind": "asset",
+    "category": "building",
+    "world": "Edinburgh",
+    "label": "Turreted corner",
+    "poster": "posters/corner.webp",
+    "bytes": 1505381,
+    "views": [
+      "Color",
+      "Geometry",
+      "Parts"
+    ],
+    "square": "posters/corner-square.webp"
+  },
+  {
+    "id": "gull",
+    "kind": "asset",
+    "category": "bird",
+    "world": "Edinburgh",
+    "label": "Gull",
+    "poster": "posters/gull.webp",
+    "bytes": 1684853,
+    "views": [
+      "Color",
+      "Geometry",
+      "Rig"
+    ],
+    "square": "posters/gull-square.webp"
+  },
+  {
+    "id": "traveler",
+    "kind": "asset",
+    "category": "actor",
+    "world": "Edinburgh",
+    "label": "Traveler",
+    "poster": "posters/traveler.webp",
+    "bytes": 3013881,
+    "views": [
+      "Color",
+      "Geometry",
+      "Rig"
+    ],
+    "square": "posters/traveler-square.webp"
+  },
+  {
+    "id": "bridge",
+    "kind": "scene",
+    "category": "building",
+    "world": "Edinburgh",
+    "label": "Waverley Bridge",
+    "poster": "posters/bridge.webp",
+    "views": [
+      "Overview",
+      "Walk",
+      "Fly"
+    ],
+    "bytes": 14988882,
+    "thumb": "posters/bridge-thumb.webp"
+  },
+  {
+    "id": "high-street",
+    "kind": "scene",
+    "category": "building",
+    "world": "Edinburgh",
+    "label": "High Street and the close",
+    "poster": "posters/high-street.webp",
+    "views": [
+      "Overview",
+      "Walk",
+      "Fly"
+    ],
+    "bytes": 13578960,
+    "thumb": "posters/high-street-thumb.webp"
+  },
+  {
+    "id": "watchtower",
+    "kind": "scene",
+    "category": "building",
+    "world": "Leap of Faith",
+    "label": "The watchtower",
+    "poster": "posters/watchtower.webp",
+    "views": [
+      "Overview",
+      "Walk",
+      "Fly"
+    ],
+    "bytes": 16475517,
+    "thumb": "posters/watchtower-thumb.webp"
+  },
+  {
+    "id": "market-lane",
+    "kind": "scene",
+    "category": "building",
+    "world": "Leap of Faith",
+    "label": "The market lane",
+    "poster": "posters/market-lane.webp",
+    "views": [
+      "Overview",
+      "Walk",
+      "Fly"
+    ],
+    "thumb": "posters/market-lane-thumb.webp",
+    "bytes": 12531693
+  },
+  {
+    "id": "crown",
+    "kind": "asset",
+    "category": "building",
+    "world": "Edinburgh",
+    "label": "St Giles’ crown",
+    "poster": "posters/crown.webp",
+    "bytes": 1115780,
+    "views": [
+      "Color",
+      "Geometry",
+      "Parts"
+    ],
+    "square": "posters/crown-square.webp"
+  },
+  {
+    "id": "tower",
+    "kind": "asset",
+    "category": "building",
+    "world": "Leap of Faith",
+    "label": "Watchtower",
+    "poster": "posters/tower.webp",
+    "bytes": 3882747,
+    "views": [
+      "Color",
+      "Geometry",
+      "Parts"
+    ],
+    "square": "posters/tower-square.webp"
+  },
+  {
+    "id": "church",
+    "kind": "asset",
+    "category": "building",
+    "world": "Leap of Faith",
+    "label": "Rose window",
+    "poster": "posters/church.webp",
+    "bytes": 1070768,
+    "views": [
+      "Color",
+      "Geometry",
+      "Parts"
+    ],
+    "square": "posters/church-square.webp"
+  },
+  {
+    "id": "lantern",
+    "kind": "asset",
+    "category": "prop",
+    "world": "Edinburgh",
+    "label": "Lantern",
+    "poster": "posters/lantern.webp",
+    "bytes": 878765,
+    "views": [
+      "Color",
+      "Geometry",
+      "Parts"
+    ],
+    "square": "posters/lantern-square.webp"
+  },
+  {
+    "id": "market",
+    "kind": "asset",
+    "category": "prop",
+    "world": "Leap of Faith",
+    "label": "Fruit stall",
+    "poster": "posters/market.webp",
+    "bytes": 922991,
+    "views": [
+      "Color",
+      "Geometry",
+      "Parts"
+    ],
+    "square": "posters/market-square.webp"
+  },
+  {
+    "id": "leap",
+    "kind": "asset",
+    "category": "actor",
+    "world": "Leap of Faith",
+    "label": "Woman in red",
+    "poster": "posters/leap.webp",
+    "bytes": 2350180,
+    "views": [
+      "Color",
+      "Geometry",
+      "Rig"
+    ],
+    "square": "posters/leap-square.webp"
+  },
+  {
+    "id": "eagle",
+    "kind": "asset",
+    "category": "bird",
+    "world": "Leap of Faith",
+    "label": "Eagle",
+    "poster": "posters/eagle.webp",
+    "bytes": 3094637,
+    "views": [
+      "Color",
+      "Geometry",
+      "Rig"
+    ],
+    "square": "posters/eagle-square.webp"
+  },
+  {
+    "id": "leaper",
+    "kind": "asset",
+    "category": "actor",
+    "world": "Leap of Faith",
+    "label": "Leaper",
+    "poster": "posters/leaper.webp",
+    "views": [
+      "Color",
+      "Geometry",
+      "Rig"
+    ],
+    "square": "posters/leaper-square.webp",
+    "bytes": 6489072
+  },
+  {
+    "id": "bracket",
+    "kind": "prop",
+    "category": "prop",
+    "world": "Edinburgh",
+    "label": "Bracket lantern",
+    "poster": "posters/bracket.webp",
+    "video": "bracket/turn.mp4",
+    "bytes": 182947,
+    "views": []
+  },
+  {
+    "id": "phone",
+    "kind": "prop",
+    "category": "prop",
+    "world": "Edinburgh",
+    "label": "Traveler’s phone",
+    "poster": "posters/phone.webp",
+    "video": "phone/turn.mp4",
+    "bytes": 161094,
+    "views": []
+  },
+  {
+    "id": "street-lamp",
+    "kind": "prop",
+    "category": "prop",
+    "world": "Edinburgh",
+    "label": "Street lamp",
+    "poster": "posters/street-lamp.webp",
+    "video": "street-lamp/turn.mp4",
+    "bytes": 177227,
+    "views": []
+  },
+  {
+    "id": "fruit-stall",
+    "kind": "prop",
+    "category": "prop",
+    "world": "Leap of Faith",
+    "label": "Fruit stall",
+    "poster": "posters/fruit-stall.webp",
+    "video": "fruit-stall/turn.mp4",
+    "bytes": 224755,
+    "views": []
+  },
+  {
+    "id": "bell",
+    "kind": "prop",
+    "category": "prop",
+    "world": "Leap of Faith",
+    "label": "Tower bell",
+    "poster": "posters/bell.webp",
+    "video": "bell/turn.mp4",
+    "bytes": 233187,
+    "views": []
+  },
+  {
+    "id": "wash",
+    "kind": "prop",
+    "category": "prop",
+    "world": "Leap of Faith",
+    "label": "Washing line",
+    "poster": "posters/wash.webp",
+    "video": "wash/turn.mp4",
+    "bytes": 212568,
+    "views": []
+  },
+  {
+    "id": "barrow",
+    "kind": "prop",
+    "category": "prop",
+    "world": "Leap of Faith",
+    "label": "Handcart",
+    "poster": "posters/barrow.webp",
+    "video": "barrow/turn.mp4",
+    "bytes": 274508,
+    "views": []
+  },
+  {
+    "id": "potter",
+    "kind": "prop",
+    "category": "prop",
+    "world": "Leap of Faith",
+    "label": "Potter’s table",
+    "poster": "posters/potter.webp",
+    "video": "potter/turn.mp4",
+    "bytes": 209122,
+    "views": []
+  },
+  {
+    "id": "basket",
+    "kind": "prop",
+    "category": "prop",
+    "world": "Leap of Faith",
+    "label": "Fruit basket",
+    "poster": "posters/basket.webp",
+    "video": "basket/turn.mp4",
+    "bytes": 195921,
+    "views": []
+  },
+  {
+    "id": "well",
+    "kind": "prop",
+    "category": "prop",
+    "world": "Leap of Faith",
+    "label": "Stone well",
+    "poster": "posters/well.webp",
+    "video": "well/turn.mp4",
+    "bytes": 218989,
+    "views": []
+  }
+]
