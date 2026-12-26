@@ -23,7 +23,7 @@
   <h1><span>VividWorld:</span> An Agentic Framework for Dynamic, Living, and Editable 3D Worlds</h1>
   <p class="authors"><span>Zhengyuan Lin<sup>1,2,*</sup></span> <i></i> <span>Xiaojie Xu<sup>1,2,*</sup></span> <i></i> <span>Zhen Li<sup>1</sup></span> <i></i> <span>Yufei Zheng<sup>3</sup></span> <i></i> <span>Runyi Li<sup>1</sup></span> <i></i> <span>Yonghao Yu<sup>1,2</sup></span> <i></i> <span>Zian Meng<sup>3</sup></span> <i></i> <span>Yuanyang Yin<sup>3</sup></span> <i></i> <span>Chuanhao Li<sup>2,†,‡</sup></span> <i></i> <span>Kaipeng Zhang<sup>2,3,†</sup></span></p>
   <p class="affil"><span><sup>1</sup>The University of Tokyo</span> <i></i> <span><sup>2</sup>Alaya Lab</span> <i></i> <span><sup>3</sup>Shanghai Innovation Institute</span><br><sup>*</sup>Equal contribution &emsp;<sup>†</sup>Corresponding authors &emsp;<sup>‡</sup>Project lead</p>
-  <p class="links"><a data-link="paper">Paper</a><a data-link="arxiv">arXiv</a><a href="#explore">Interactive 3D</a><a href="#bibtex">BibTeX</a></p>
+  <p class="links"><a data-link="paper">Paper</a><a href="#explore">Interactive 3D</a><a href="#bibtex">BibTeX</a></p>
 </header>
 
 <main>
@@ -79,7 +79,7 @@
   <h3>Explore a World</h3>
   <p class="text">A small part of each world. See it from above, walk through it, or fly.</p>
   <div class="viewer"><div class="live" id="stage"></div><div class="shelf" id="scenes" role="group" aria-label="Place"></div></div>
-  <p class="hint">Drag to look. W A S D or the arrow keys move you in Walk and Fly, E and Q take you up and down.</p>
+  <p class="hint" id="how" aria-live="polite">Drag to rotate, scroll to zoom.</p>
   <p class="hint fine">Real-time web preview, without the full lighting and effects of the final renders.</p>
 
   <div class="duo">
@@ -114,7 +114,7 @@
 </main>
 
 <footer>
-  <p><span>Videos on this page rendered in Blender Cycles with DLSS 5</span> <span><a href="credits.html">Credits</a></span></p>
+  <p><span>Videos rendered in Blender Cycles with DLSS 5</span> <span><a href="credits.html">Credits</a></span></p>
 </footer>
 
 <dialog id="zoom" aria-label="Enlarged picture"><img alt=""></dialog>

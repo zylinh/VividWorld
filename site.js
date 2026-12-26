@@ -1,7 +1,7 @@
 // Fill these in as material arrives.
 const SITE = {
   showEmpty: false, // true shows labelled empty frames for media still to come
-  links: { paper: '', arxiv: '', leapViewer: '', edinburghViewer: '' },
+  links: { paper: '' }, // the arXiv page or a PDF
   media: { overview: '', edinburghWalk: '', world3: '', world4: '' }, // .mp4, an image, or a YouTube or Bilibili link
 };
 
@@ -108,11 +108,21 @@ function pick(tabs, names, show) {
   tabs.addEventListener('click', e => { const b = e.target.closest('button'); if (b) go(+b.dataset.i); }); go(0);
 }
 /* 3D pieces, one at a time. The first one loads when its section comes into view, the others when they are picked. */
+// The line below the walkable worlds names only the controls of the current mode.
+const keys = s => [...s].map(k => `<kbd>${k}</kbd>`).join(' ');
+const HOW = matchMedia('(hover: none)').matches
+  ? { Overview: 'Drag to rotate, pinch to zoom.', Walk: 'Drag to look around. Use the stick to walk.', Fly: 'Drag to look around. Use the stick to move and the arrows to go up or down.' }
+  : { Overview: 'Drag to rotate, scroll to zoom.', Walk: `Drag to look around. Walk with ${keys('WASD')} or the arrow keys.`, Fly: `Drag to look around. Move with ${keys('WASD')} or the arrow keys, ${keys('E')} up, ${keys('Q')} down.` };
+function how(frame) {
+  const show = m => { $('#how').innerHTML = HOW[m] || HOW.Overview; };
+  show('Overview');
+  frame.onload = () => frame.contentDocument.addEventListener('click', () => show($('nav [aria-pressed=true]', frame.contentDocument)?.textContent));
+}
 function shelf(row, stage, items, places) {
   row.innerHTML = items.map((p, i) => `<button type="button" data-i="${i}"><img src="${p.thumb || p.poster}" alt="" loading="lazy"><span>${p.label}${places ? `<small>${p.world}</small>` : ''}</span></button>`).join('');
   const go = (i, open) => {
     const p = items[i]; $$('button', row).forEach((b, k) => b.setAttribute('aria-pressed', k === i));
-    if (open) { stage.innerHTML = `<iframe src="${p.src}" title="${p.label} in 3D" allow="fullscreen"></iframe>`; return; }
+    if (open) { stage.innerHTML = `<iframe src="${p.src}" title="${p.label} in 3D" allow="fullscreen"></iframe>`; if (places) how($('iframe', stage)); return; }
     stage.innerHTML = `<img src="${p.poster}" alt="${p.label}"><button type="button">Open in 3D</button>`;
     $('button', stage).onclick = () => go(i, true);
   };
