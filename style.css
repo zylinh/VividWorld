@@ -220,3 +220,39 @@ kbd{display:inline-block;min-width:20px;padding:0 5px;font:600 12px/19px inherit
 /* The two worlds fade into the page and into each other. */
 #edinburgh{background:linear-gradient(#0f0e0f 0px,#0f0f10 38px,#101014 75px,#101219 112px,#11151e 150px,#121824 188px,#121a29 225px,#131b2d 262px,#131c2e 300px,#131c2e calc(100% - 200px),#131c2e calc(100% - 175px),#141c2d calc(100% - 150px),#151b2b calc(100% - 125px),#171b29 calc(100% - 100px),#191b26 calc(100% - 75px),#1b1a23 calc(100% - 50px),#1d1a20 calc(100% - 25px),#20191d calc(100% - 0px))}
 #leap{background:linear-gradient(#20191d 0px,#22181a 25px,#241817 50px,#261714 75px,#281711 100px,#2a170f 125px,#2b160d 150px,#2c160c 175px,#2c160c 200px,#2c160c calc(100% - 300px),#2b160c calc(100% - 262px),#27150c calc(100% - 225px),#23130d calc(100% - 188px),#1e120e calc(100% - 150px),#18110e calc(100% - 112px),#140f0f calc(100% - 75px),#100e0f calc(100% - 38px),#0f0e0f calc(100% - 0px))}
+/* navigation: the name of the project leads back to the top, below it the sections. All names stay readable but faint, the one on screen is clear. */
+#nav{position:fixed;z-index:20;top:50%;right:clamp(8px,calc((100vw - 1160px)/2 - 130px),18px);width:116px;transform:translateY(-50%);display:grid}
+#nav a{position:relative;display:flex;align-items:center;width:max-content;height:30px;padding:0 6px 0 20px;font-size:13px;font-weight:500;line-height:1;letter-spacing:.01em;color:var(--ink);text-decoration:none;white-space:nowrap}
+#nav a::after{content:"";position:absolute;left:0;top:50%;width:6px;height:6px;border-radius:6px;background:#f4efe9;opacity:.2;transform:translateY(-50%);transition:height .35s cubic-bezier(.3,.9,.3,1),background .25s,opacity .25s}
+#nav span{opacity:.18;transition:opacity .4s}
+#nav .home{height:auto;margin-bottom:9px;padding:0 0 12px;font:600 17px/1 var(--head);letter-spacing:0}
+#nav .home::after{inset:auto auto 0 0;width:92px;height:1px;border-radius:0;opacity:.12;transform:none;transition:none}
+#nav .home span{opacity:.3}
+#nav.awake span{opacity:.3}
+#nav:hover span,#nav:has(:focus-visible) span{opacity:.66}
+#nav a:not(.home)[aria-current]::after{height:20px;background:var(--accent);opacity:1}
+#nav a[aria-current] span,#nav a:hover span{opacity:1!important}
+#nav a:not(.home):hover::after{opacity:1}
+@media(min-width:701px) and (max-width:1429px){ /* no room beside the page: marks only, the names open to the left on a dark ground */
+  #nav{right:max(3px,min(18px,calc((100vw - 1160px)/2 - 38px)));width:18px;justify-items:center}
+  #nav::before{content:"";position:absolute;inset:-14px -4px -10px auto;width:152px;border-radius:14px;background:#171516;box-shadow:0 0 0 1px #f4efe91f,0 10px 34px #0008;opacity:0;pointer-events:none;transition:opacity .2s}
+  #nav a{width:18px;padding:0}#nav a::after{left:6px;opacity:.34}
+  #nav .home{height:29px;padding:0 0 12px;margin-bottom:9px}#nav .home::after{left:auto;right:4px;width:10px;opacity:.42}
+  #nav a[href] span{position:absolute;right:22px;width:110px;padding:8px 0;opacity:0!important;pointer-events:none}
+  #nav .home[href] span{top:-8px}
+  #nav:hover::before,#nav:has(:focus-visible)::before{opacity:1}
+  #nav:hover a[href] span,#nav:has(:focus-visible) a[href] span{opacity:.66!important;pointer-events:auto}
+  #nav:hover a[href]:is([aria-current],:hover) span,#nav:has(:focus-visible) a[href]:is([aria-current],:focus-visible) span{opacity:1!important}
+}
+@media(prefers-reduced-motion:reduce){#nav *,#nav a::after{transition:none}}
+section{scroll-margin-top:-24px}
+@media(max-width:700px){ /* a phone has no margin at all: one quiet line on top */
+  #nav{inset:0 0 auto;transform:none;width:auto;display:flex;justify-content:center;gap:0;height:48px;padding:0 8px;border-bottom:1px solid #0000;transition:background .25s,border-color .25s}
+  #nav .home{display:none}
+  #nav a{height:48px;padding:0 11px;font-size:14.5px}
+  #nav span{opacity:.62!important}#nav [aria-current] span{opacity:1!important}
+  #nav a::after{inset:auto 11px 8px!important;width:auto;height:2px!important;border-radius:2px;opacity:0;transform:none}
+  #nav.on{background:#0f0e0fd9;border-color:#f4efe91f;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+  #top{padding-top:62px}section{scroll-margin-top:12px}
+}
+@media print{#nav{display:none}}

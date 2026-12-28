@@ -161,4 +161,17 @@ $('#copy').addEventListener('click', async e => {
   catch { getSelection().selectAllChildren($('#bib')); b.textContent = 'Selected'; }
   setTimeout(() => { b.textContent = 'Copy'; }, 1800);
 });
+
+/* Navigation: the dot of the section on screen is marked. On a phone the line gets a ground once the title has left. */
+{ const nav = $('#nav'), links = $$('a', nav), head = $('header h1');
+  const parts = [['#edinburgh', 1], ['#leap', 1], ['#method', 2], ['#explore', 3], ['#bibtex', 4]].map(([q, i]) => [$(q), i]);
+  let busy = false;
+  const mark = () => { busy = false;
+    nav.classList.toggle('on', head.getBoundingClientRect().bottom < 40);
+    const end = scrollY + innerHeight >= document.documentElement.scrollHeight - 4;
+    const now = end ? 4 : parts.filter(([s]) => s.getBoundingClientRect().top < innerHeight * .4).pop()?.[1] ?? 0;
+    links.forEach((a, i) => i === now ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); };
+  const ask = () => { if (!busy) { busy = true; requestAnimationFrame(mark); } };
+  let rest; const wake = (ms = 1100) => { nav.classList.add('awake'); clearTimeout(rest); rest = setTimeout(() => nav.classList.remove('awake'), ms); }; // clear while the page moves
+  wake(2600); addEventListener('scroll', () => { ask(); wake(); }, { passive: true }); addEventListener('resize', ask); mark(); }
 }
