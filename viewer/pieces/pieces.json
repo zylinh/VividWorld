@@ -6,7 +6,7 @@
     "world": "Edinburgh",
     "label": "Turreted corner",
     "poster": "posters/corner.webp",
-    "bytes": 1505381,
+    "bytes": 1513968,
     "views": [
       "Color",
       "Geometry",
@@ -21,7 +21,7 @@
     "world": "Edinburgh",
     "label": "Gull",
     "poster": "posters/gull.webp",
-    "bytes": 1684853,
+    "bytes": 1693440,
     "views": [
       "Color",
       "Geometry",
@@ -36,7 +36,7 @@
     "world": "Edinburgh",
     "label": "Traveler",
     "poster": "posters/traveler.webp",
-    "bytes": 3013881,
+    "bytes": 3124741,
     "views": [
       "Color",
       "Geometry",
@@ -56,7 +56,7 @@
       "Walk",
       "Fly"
     ],
-    "bytes": 14988882,
+    "bytes": 15137190,
     "thumb": "posters/bridge-thumb.webp"
   },
   {
@@ -71,7 +71,7 @@
       "Walk",
       "Fly"
     ],
-    "bytes": 13578960,
+    "bytes": 14213146,
     "thumb": "posters/high-street-thumb.webp"
   },
   {
@@ -86,7 +86,7 @@
       "Walk",
       "Fly"
     ],
-    "bytes": 16475517,
+    "bytes": 16484104,
     "thumb": "posters/watchtower-thumb.webp"
   },
   {
@@ -102,7 +102,7 @@
       "Fly"
     ],
     "thumb": "posters/market-lane-thumb.webp",
-    "bytes": 12531693
+    "bytes": 12540280
   },
   {
     "id": "crown",
@@ -111,7 +111,7 @@
     "world": "Edinburgh",
     "label": "St Giles’ crown",
     "poster": "posters/crown.webp",
-    "bytes": 1115780,
+    "bytes": 1124367,
     "views": [
       "Color",
       "Geometry",
@@ -126,7 +126,7 @@
     "world": "Leap of Faith",
     "label": "Watchtower",
     "poster": "posters/tower.webp",
-    "bytes": 3882747,
+    "bytes": 3891334,
     "views": [
       "Color",
       "Geometry",
@@ -141,7 +141,7 @@
     "world": "Leap of Faith",
     "label": "Rose window",
     "poster": "posters/church.webp",
-    "bytes": 1070768,
+    "bytes": 1079355,
     "views": [
       "Color",
       "Geometry",
@@ -156,7 +156,7 @@
     "world": "Edinburgh",
     "label": "Lantern",
     "poster": "posters/lantern.webp",
-    "bytes": 878765,
+    "bytes": 887352,
     "views": [
       "Color",
       "Geometry",
@@ -171,7 +171,7 @@
     "world": "Leap of Faith",
     "label": "Fruit stall",
     "poster": "posters/market.webp",
-    "bytes": 922991,
+    "bytes": 931578,
     "views": [
       "Color",
       "Geometry",
@@ -186,7 +186,7 @@
     "world": "Leap of Faith",
     "label": "Woman in red",
     "poster": "posters/leap.webp",
-    "bytes": 2350180,
+    "bytes": 2358767,
     "views": [
       "Color",
       "Geometry",
@@ -201,7 +201,7 @@
     "world": "Leap of Faith",
     "label": "Eagle",
     "poster": "posters/eagle.webp",
-    "bytes": 3094637,
+    "bytes": 3103224,
     "views": [
       "Color",
       "Geometry",
@@ -222,7 +222,7 @@
       "Rig"
     ],
     "square": "posters/leaper-square.webp",
-    "bytes": 6489072
+    "bytes": 6924867
   },
   {
     "id": "bracket",

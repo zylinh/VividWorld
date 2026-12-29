@@ -1,6 +1,6 @@
 # VividWorld project page
 
-Static site for *VividWorld: An Agentic Framework for Dynamic, Living, and Editable 3D Worlds*. No build step.
+Static site for *VividWorld: Agentic Generation of Explorable and Dynamic 3D Worlds*. No build step.
 
 - Preview: `python3 -m http.server` in this folder, then open http://localhost:8000
 - Links and films: fill in the `SITE` block at the top of `site.js`. Put files under `media/`.
