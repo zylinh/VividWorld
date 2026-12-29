@@ -256,3 +256,4 @@ section{scroll-margin-top:-24px}
   #top{padding-top:62px}section{scroll-margin-top:12px}
 }
 @media print{#nav{display:none}}
+main{padding-bottom:clamp(48px,6vw,88px)}
