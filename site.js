@@ -1,7 +1,7 @@
 // Fill these in as material arrives.
 const SITE = {
   showEmpty: false, // true shows labelled empty frames for media still to come
-  links: { paper: '' }, // the arXiv page or a PDF
+  links: { paper: 'https://arxiv.org/abs/2612.46643' }, // the arXiv page or a PDF
   media: { overview: '', edinburghWalk: '', world3: '', world4: '' }, // .mp4, an image, or a YouTube or Bilibili link
 };
 
